@@ -95,8 +95,8 @@ def create_gui():
         help_mode = app_help.activate_help()
         help_button.config(text="Help: On" if help_mode else "Help")
 
-    tk.Button(button_frame, text="1. Investments", width=34, command=lambda: handle_choice("investments", 1)).grid(row=0, column=0, sticky="w", pady=4)
-    tk.Button(button_frame, text="2. Loan Payoff Time", width=34, command=lambda: handle_choice("loan", 2)).grid(row=1, column=0, sticky="w", pady=4)
+    tk.Button(button_frame, text="1. Investment Calculator", width=34, command=lambda: handle_choice("investments", 1)).grid(row=0, column=0, sticky="w", pady=4)
+    tk.Button(button_frame, text="2. Loan Payoff Calculator", width=34, command=lambda: handle_choice("loan", 2)).grid(row=1, column=0, sticky="w", pady=4)
     tk.Button(button_frame, text="3. Retirement Goals Calculator", width=34, command=lambda: handle_choice("retirement", 3)).grid(row=2, column=0, sticky="w", pady=4)
     tk.Button(button_frame, text="4. Budget Calculator", width=34, command=lambda: handle_choice("budget", 4)).grid(row=3, column=0, sticky="w", pady=4)
     tk.Button(button_frame, text="5. Retirement Duration Calculator", width=34, command=lambda: handle_choice("duration", 5)).grid(row=4, column=0, sticky="w", pady=4)
