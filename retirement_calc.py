@@ -47,7 +47,7 @@ class RetirementDurationCalculator:
     def create_gui(self):
         window = tk.Toplevel()
         window.title("Retirement Duration Calculator")
-        window.geometry("460x460")
+        window.geometry("600x460")
         window.resizable(False, False)
 
         header = tk.Label(
