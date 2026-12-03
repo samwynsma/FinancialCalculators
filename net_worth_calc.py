@@ -35,7 +35,7 @@ class NetWorthCalculator:
         window = tk.Toplevel()
         self.window = window
         window.title("Net Worth Calculator")
-        window.geometry("460x520")
+        window.geometry("600x520")
         window.resizable(False, False)
 
         header = tk.Label(
