@@ -33,7 +33,7 @@ class CollegeSavingsCalculator:
     def create_gui(self):
         window = tk.Toplevel()
         window.title("College Savings Calculator")
-        window.geometry("500x420")
+        window.geometry("600x420")
         window.resizable(False, False)
 
         header = tk.Label(
