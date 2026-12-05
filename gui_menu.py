@@ -23,6 +23,10 @@ def launch_calculator(calc_func, document_obj):
     return calc_func(document_obj)
 
 
+def schedule_menu_help(root, help_index):
+    root.after_idle(app_help.get_help, "Menu", help_index)
+
+
 def create_gui():
     root = tk.Tk()
     root.title("Sam's 12 in 1 financial calculators")
@@ -56,7 +60,7 @@ def create_gui():
 
     def handle_choice(choice, help_index):
         if app_help.is_help_mode:
-            app_help.get_help("Menu", help_index)
+            schedule_menu_help(root, help_index)
             return
 
         if choice == "investments":
@@ -86,7 +90,7 @@ def create_gui():
     
     def open_file():
         if app_help.is_help_mode:
-            app_help.get_help("Menu", 13)
+            schedule_menu_help(root, 13)
             return
 
         display_info(document)
@@ -114,7 +118,7 @@ def create_gui():
 
     def quit_application():
         if app_help.is_help_mode:
-            app_help.get_help("Menu", 14)
+            schedule_menu_help(root, 14)
             return
 
         root.destroy()
