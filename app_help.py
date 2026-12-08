@@ -26,6 +26,11 @@ def activate_help():
     is_help_mode = not is_help_mode
     return is_help_mode
 
+def deactivate_help():
+    global is_help_mode
+    is_help_mode = False
+    return is_help_mode
+
 def get_help(category, index):
     if is_help_mode:
         help_files(category, index)
