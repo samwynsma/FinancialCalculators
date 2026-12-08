@@ -183,10 +183,15 @@ class BudgetMaker:
             lambda event: app_help.get_help("Budget", 15),
         )
         tk.Button(button_frame, text="Help", width=16, command=self.get_help).grid(row=0, column=1, padx=6)
-        tk.Button(button_frame, text="Quit", width=16, command=window.destroy).grid(row=0, column=2, padx=6)
+        tk.Button(button_frame, text="Quit", width=16, command=self.on_close).grid(row=0, column=2, padx=6)
 
+        window.protocol("WM_DELETE_WINDOW", self.on_close)
         window.grab_set()
         window.mainloop()
+    
+    def on_close(self):
+        app_help.deactivate_help()
+        self.window.destroy()
 
     def get_help(self):
         help_val = app_help.activate_help()
