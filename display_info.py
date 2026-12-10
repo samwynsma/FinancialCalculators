@@ -204,11 +204,16 @@ class GetExcelInformation:
             button_frame,
             text="Quit",
             width=16,
-            command=lambda: self.run_or_show_help(6, window.destroy),
+            command=lambda: self.run_or_show_help(6, self.on_close),
         ).grid(row=0, column=3, padx=0)
 
+        window.protocol("WM_DELETE_WINDOW", self.on_close)
         window.grab_set()
         window.mainloop()
+
+    def on_close(self):
+        app_help.deactivate_help()
+        self.window.destroy()
 
     def export_csv(self):
         choice = self.select_export_pages("CSV")
