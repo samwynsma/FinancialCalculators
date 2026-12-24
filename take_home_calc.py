@@ -111,12 +111,17 @@ class TakeHomeCalculator:
         calculate_button.grid(row=0, column=0, padx=6)
         calculate_button.bind("<Button-1>", lambda event: self.on_button_help(event, 6))
         tk.Button(button_frame, text="Help", width=16, command=self.get_help).grid(row=0, column=1, padx=6)
-        quit_button = tk.Button(button_frame, text="Quit", width=16, command=window.destroy)
+        quit_button = tk.Button(button_frame, text="Quit", width=16, command=self.on_close)
         quit_button.grid(row=0, column=2, padx=6)
         quit_button.bind("<Button-1>", lambda event: self.on_button_help(event, 7))
 
+        window.protocol("WM_DELETE_WINDOW", self.on_close)
         window.grab_set()
         window.mainloop()
+    
+    def on_close(self):
+        app_help.deactivate_help()
+        self.window.destroy()
 
     def get_help(self):
         if app_help.activate_help():
